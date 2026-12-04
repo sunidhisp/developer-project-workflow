@@ -1,12 +1,10 @@
-# DevFlow — AI-assisted project & issue management
+# Development Flow: AI-assisted project & issue management
 
-DevFlow is a full-stack platform where software teams plan projects, run a Kanban board, report bugs
-and get **AI triage suggestions** (summary, severity, priority, labels, troubleshooting steps, missing
-information) that a project manager **reviews and approves field by field** before anything changes.
+A full-stack platform where software teams plan projects, run a Kanban board and report bugs, with **AI triage suggestions** that a project manager approves field by field.
 
 ## Contents
 
-[Tech stack](#tech-stack) · [Highlights](#highlights) · [AI evaluation](#ai-evaluation-results) · [Quick start](#quick-start-docker) · [Local development](#local-development) · [Tests](#tests) · [Documentation](#documentation) · [Scope](#scope) · [Deployment](#deployment-notes)
+[Tech stack](#tech-stack) · [Highlights](#highlights) · [Quick start](#quick-start) · [Notes](#notes)
 
 ## Tech stack
 
@@ -18,114 +16,39 @@ information) that a project manager **reviews and approves field by field** befo
 | Database | PostgreSQL 16 |
 | DevOps | Docker, GitHub Actions |
 
-## Screenshots
-
-![Board](screenshots/board.png)
-![Bug with AI triage](screenshots/task.png)
-
 ## Highlights
 
-- **Two-level RBAC.** Global `ADMIN`/`USER` plus per-project `MANAGER`/`MEMBER`, enforced in one
-  service (`ProjectAccessService`). Changing an id in a URL gets you a 404, not someone else's data.
-- **Human-in-the-loop AI.** Suggestions live in their own table; a manager can accept severity but
-  reject priority. The model has no tools and its output is validated twice, so prompt injection can't
-  trigger actions.
-- **Measured AI quality.** 30 hand-labelled bug reports with an evaluation script that reports accuracy,
-  label F1 and injection-flag rate (see [`ai-service/eval/RESULTS.md`](ai-service/eval/RESULTS.md)).
-- **Kanban done properly.** Fractional ordering (one row written per drop), optimistic UI with
-  rollback, and JPA optimistic locking so two people dragging the same card can't overwrite each other.
-- **Audit trail.** Every status, assignee, priority, severity, due-date and label change is logged in
-  the same transaction as the change.
-- **Secure auth.** BCrypt, 15-minute JWTs, rotating refresh tokens stored as hashes with reuse
-  detection, instant revocation on suspension or password change, rate-limited login.
-- **Built for daily use by engineers.** Calm light/dark theme (follows your system), compact density,
-  a Ctrl/⌘+K command palette, keyboard shortcuts and a card menu to move tasks without dragging.
-  Press `?` to list shortcuts: `c` new task, `b` report bug, `/` search, `g p` / `g d` / `g m` navigation.
-- **Duplicate detection.** PostgreSQL trigram similarity flags likely duplicate bugs.
-- **Graceful AI failure.** Timeouts, malformed output or a dead AI service give a 503 and a "set it
-  manually" message; the rest of the app keeps working. Results are cached by input hash.
+- **Human-in-the-loop AI.** Suggests summary, severity, priority, labels, troubleshooting steps and missing information. Managers approve each field.
+- **Two-level RBAC.** Global admin/user roles plus per-project manager/member roles.
+- **Secure authentication.** BCrypt, short-lived JWTs, rotating refresh tokens and rate-limited login.
+- **Kanban board.** Drag and drop with optimistic updates and conflict protection.
+- **Audit trail and duplicate detection.** Logs key changes and flags likely duplicate bugs.
+- **Graceful AI failure.** The rest of the app keeps working if the AI service is down.
 
-## AI evaluation results
-
-| Provider | Severity exact | Severity ±1 | Priority exact | Label F1 | Injection flagged |
-|---|---|---|---|---|---|
-| mock heuristic (baseline) | 86.7% | 96.7% | 66.7% | 72.1% | 100% |
-| Groq `openai/gpt-oss-120b` | _run `python -m eval.run_eval --provider groq` and fill in_ | | | | |
-
-## Quick start (Docker)
+## Quick start
 
 ```bash
 cp .env.example .env
-# fill DB_PASSWORD, JWT_SECRET, AI_INTERNAL_API_KEY, ADMIN_PASSWORD (openssl rand -base64 48)
+# fill DB_PASSWORD, JWT_SECRET, AI_INTERNAL_API_KEY, ADMIN_PASSWORD
 docker compose up --build
 ```
 
-- App: http://localhost:5173 (log in with the ADMIN_* account from `.env`, or register)
-- API: http://localhost:8080/api · Swagger: http://localhost:8080/swagger-ui.html (when `SWAGGER_ENABLED=true`)
-- Health: http://localhost:8080/actuator/health
+Open http://localhost:5173. For real AI, set `LLM_PROVIDER=groq` and `GROQ_API_KEY` in `.env`; `mock` works offline.
 
-Set `LLM_PROVIDER=groq` and `GROQ_API_KEY` in `.env` for real AI; `mock` works offline.
-
-## Local development
+Run tests:
 
 ```bash
-# database
-docker run -d --name devflow-db -e POSTGRES_DB=devflow -e POSTGRES_USER=devflow \
-  -e POSTGRES_PASSWORD=devflow -p 5432:5432 postgres:16-alpine
-
-# AI service
-cd ai-service && pip install -r requirements-dev.txt
-APP_ENV=dev LLM_PROVIDER=mock INTERNAL_API_KEY=dev-key uvicorn app.main:app --reload --port 8000
-
-# backend (Java 21)
-cd backend
-DB_PASSWORD=devflow JWT_SECRET=$(openssl rand -base64 48) AI_INTERNAL_API_KEY=dev-key \
-  SWAGGER_ENABLED=true ADMIN_USERNAME=admin ADMIN_PASSWORD='change-me-long-pass' mvn spring-boot:run
-
-# frontend
-cd frontend && npm install && npm run dev
+mvn -f backend/pom.xml verify
+(cd ai-service && pip install -r requirements-dev.txt && pytest)
+(cd frontend && npm install && npm test -- --run)
 ```
 
-## Tests
+## Notes
 
-```bash
-mvn -f backend/pom.xml verify          # JUnit + Mockito + Testcontainers (needs Docker)
-cd ai-service && pytest                # 75 tests, LLM mocked
-cd frontend && npm test -- --run       # Vitest + Testing Library
-```
+- AI quality is assessed on 30 hand-labelled bug reports; see [results](ai-service/eval/RESULTS.md).
+- More detail: [architecture](docs/architecture.md), [database](docs/database-schema.md), [API](docs/api-documentation.md), [security audit](docs/security-audit.md).
+- Not yet included: notifications, real-time collaboration, file attachments, email verification, password reset and MFA.
 
-See [tests/README.md](tests/README.md) for what each layer covers and a Postman collection.
+## Author
 
-## Repository layout
-
-```
-devflow/
-├── frontend/      React SPA (Vite, Tailwind, dnd-kit, recharts) + nginx Dockerfile
-├── backend/       Spring Boot API (security, JPA, services, controllers, tests)
-├── ai-service/    FastAPI microservice, providers (groq, mock), eval set
-├── database/      Flyway migrations (single source of truth)
-├── docs/          architecture.md, database-schema.md, api-documentation.md
-├── tests/         Postman collection + test overview
-├── screenshots/
-├── docker-compose.yml
-└── .env.example
-```
-
-## Documentation
-
-- [Architecture & design decisions](docs/architecture.md)
-- [Database schema & ER diagram](docs/database-schema.md)
-- [API contract](docs/api-documentation.md)
-- [Security audit (pre-launch)](docs/security-audit.md)
-
-## Scope
-
-| Done | Later |
-|---|---|
-| Auth, RBAC, projects, members, labels, tasks/bugs, Kanban, AI triage with partial approval, comments, activity history, dashboard, admin panel, duplicate detection, AI eval set, Docker, CI | Notifications, real-time collaboration, file attachments, email verification / password reset, MFA, Kubernetes |
-
-## Deployment notes
-
-Free tiers (Render, Railway, Fly.io, Neon for Postgres) work. Budget a day: Spring Boot needs ~512 MB,
-cold starts are slow, and you must set `CORS_ALLOWED_ORIGINS`, `VITE_API_BASE_URL` and `API_ORIGIN` to
-your real HTTPS URLs. Never set `SWAGGER_ENABLED=true` or `APP_ENV=dev` in production.
+Sunidhi S P
