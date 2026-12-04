@@ -1,0 +1,14 @@
+app:
+  jwt:
+    secret: test-secret-test-secret-test-secret-0123456789
+  cors:
+    allowed-origins: http://localhost:5173
+  ai:
+    base-url: http://localhost:65535
+    internal-api-key: test-key
+  rate-limit:
+    login-per-ip-per-minute: 1000
+    login-per-account-per-15min: 1000
+    register-per-ip-per-hour: 1000
+    refresh-per-ip-per-minute: 1000
+    analyze-per-user-per-minute: 1000

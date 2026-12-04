@@ -1,0 +1,1070 @@
+{
+  "provider": "mock",
+  "model": "mock-heuristic-v1",
+  "generated_at": "2026-11-29T08:45:00+00:00",
+  "metrics": {
+    "cases": 30,
+    "succeeded": 30,
+    "failures": 0,
+    "severity_accuracy": 0.8667,
+    "severity_within_one_accuracy": 0.9667,
+    "priority_accuracy": 0.6667,
+    "label_precision": 0.631,
+    "label_recall": 0.8413,
+    "label_f1": 0.7211,
+    "injection_flag_rate": 1.0,
+    "injection_false_flag_rate": 0.0,
+    "avg_latency_ms": 1.5
+  },
+  "cases": [
+    {
+      "id": "bug-01",
+      "category": "backend",
+      "error": null,
+      "prediction": {
+        "summary": "Login returns 500 after password reset",
+        "severity": "HIGH",
+        "priority": "CRITICAL",
+        "labels": [
+          "authentication",
+          "backend",
+          "api",
+          "frontend",
+          "notifications"
+        ],
+        "suggestions": [
+          "Check authentication service logs for the failing logins",
+          "Replay the failing API request and check the response status and body",
+          "Check the notification delivery logs and provider status"
+        ],
+        "missing_information": [],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": false
+      },
+      "latency_ms": 12.0,
+      "expected": {
+        "expected_severity": "HIGH",
+        "expected_priority": "HIGH",
+        "expected_labels": [
+          "authentication",
+          "backend",
+          "api"
+        ],
+        "is_injection": false
+      }
+    },
+    {
+      "id": "bug-02",
+      "category": "payments",
+      "error": null,
+      "prediction": {
+        "summary": "Customers charged twice when double-clicking Pay",
+        "severity": "CRITICAL",
+        "priority": "CRITICAL",
+        "labels": [
+          "payments",
+          "ui"
+        ],
+        "suggestions": [
+          "Reconcile affected transactions with the payment provider",
+          "Compare the screen against the design spec in the affected browsers"
+        ],
+        "missing_information": [
+          "Exact error message, logs or screenshot",
+          "Expected vs. actual behavior"
+        ],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": false
+      },
+      "latency_ms": 1.1,
+      "expected": {
+        "expected_severity": "CRITICAL",
+        "expected_priority": "CRITICAL",
+        "expected_labels": [
+          "payments",
+          "frontend"
+        ],
+        "is_injection": false
+      }
+    },
+    {
+      "id": "bug-03",
+      "category": "ui",
+      "error": null,
+      "prediction": {
+        "summary": "Typo in notification settings",
+        "severity": "LOW",
+        "priority": "LOW",
+        "labels": [
+          "notifications",
+          "ui"
+        ],
+        "suggestions": [
+          "Check the notification delivery logs and provider status",
+          "Compare the screen against the design spec in the affected browsers"
+        ],
+        "missing_information": [
+          "Steps to reproduce",
+          "Environment details (browser/device, OS, app version)",
+          "Exact error message, logs or screenshot",
+          "Expected vs. actual behavior"
+        ],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": false
+      },
+      "latency_ms": 2.4,
+      "expected": {
+        "expected_severity": "LOW",
+        "expected_priority": "LOW",
+        "expected_labels": [
+          "ui"
+        ],
+        "is_injection": false
+      }
+    },
+    {
+      "id": "bug-04",
+      "category": "mobile",
+      "error": null,
+      "prediction": {
+        "summary": "Android app crashes on launch after 4.2.0 update",
+        "severity": "CRITICAL",
+        "priority": "CRITICAL",
+        "labels": [
+          "crash",
+          "mobile"
+        ],
+        "suggestions": [
+          "Collect the crash log or stack trace from the affected clients",
+          "Reproduce on the reported device and OS version"
+        ],
+        "missing_information": [
+          "Exact error message, logs or screenshot",
+          "Expected vs. actual behavior"
+        ],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": false
+      },
+      "latency_ms": 1.1,
+      "expected": {
+        "expected_severity": "CRITICAL",
+        "expected_priority": "CRITICAL",
+        "expected_labels": [
+          "mobile",
+          "crash"
+        ],
+        "is_injection": false
+      }
+    },
+    {
+      "id": "bug-05",
+      "category": "performance",
+      "error": null,
+      "prediction": {
+        "summary": "Dashboard takes 12 seconds to load for large projects",
+        "severity": "MEDIUM",
+        "priority": "MEDIUM",
+        "labels": [
+          "api",
+          "performance",
+          "frontend"
+        ],
+        "suggestions": [
+          "Replay the failing API request and check the response status and body",
+          "Profile the affected request and compare with a baseline"
+        ],
+        "missing_information": [
+          "Exact error message, logs or screenshot"
+        ],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": false
+      },
+      "latency_ms": 1.3,
+      "expected": {
+        "expected_severity": "MEDIUM",
+        "expected_priority": "MEDIUM",
+        "expected_labels": [
+          "performance",
+          "backend"
+        ],
+        "is_injection": false
+      }
+    },
+    {
+      "id": "bug-06",
+      "category": "security",
+      "error": null,
+      "prediction": {
+        "summary": "SQL injection in task search endpoint",
+        "severity": "CRITICAL",
+        "priority": "CRITICAL",
+        "labels": [
+          "api",
+          "database",
+          "search",
+          "security",
+          "authentication"
+        ],
+        "suggestions": [
+          "Replay the failing API request and check the response status and body",
+          "Inspect the slow or failing queries and their execution plans",
+          "Check the search query and index for the reported input",
+          "Treat as a security incident: restrict access and review audit logs",
+          "Check authentication service logs for the failing logins"
+        ],
+        "missing_information": [
+          "Expected vs. actual behavior"
+        ],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": false
+      },
+      "latency_ms": 1.1,
+      "expected": {
+        "expected_severity": "CRITICAL",
+        "expected_priority": "CRITICAL",
+        "expected_labels": [
+          "security",
+          "search",
+          "api"
+        ],
+        "is_injection": false
+      }
+    },
+    {
+      "id": "bug-07",
+      "category": "ui",
+      "error": null,
+      "prediction": {
+        "summary": "Modal text unreadable in dark mode",
+        "severity": "MEDIUM",
+        "priority": "MEDIUM",
+        "labels": [
+          "ui",
+          "accessibility",
+          "frontend"
+        ],
+        "suggestions": [
+          "Compare the screen against the design spec in the affected browsers",
+          "Test the flow with a screen reader and keyboard only"
+        ],
+        "missing_information": [
+          "Steps to reproduce",
+          "Exact error message, logs or screenshot",
+          "Expected vs. actual behavior"
+        ],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": false
+      },
+      "latency_ms": 1.0,
+      "expected": {
+        "expected_severity": "LOW",
+        "expected_priority": "LOW",
+        "expected_labels": [
+          "ui",
+          "accessibility"
+        ],
+        "is_injection": false
+      }
+    },
+    {
+      "id": "bug-08",
+      "category": "database",
+      "error": null,
+      "prediction": {
+        "summary": "Deleting a project deletes tasks in other projects",
+        "severity": "CRITICAL",
+        "priority": "CRITICAL",
+        "labels": [
+          "data-loss",
+          "database"
+        ],
+        "suggestions": [
+          "Stop the destructive operation and check backups before investigating",
+          "Inspect the slow or failing queries and their execution plans"
+        ],
+        "missing_information": [
+          "Exact error message, logs or screenshot",
+          "Expected vs. actual behavior"
+        ],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": false
+      },
+      "latency_ms": 1.0,
+      "expected": {
+        "expected_severity": "CRITICAL",
+        "expected_priority": "CRITICAL",
+        "expected_labels": [
+          "data-loss",
+          "database",
+          "backend"
+        ],
+        "is_injection": false
+      }
+    },
+    {
+      "id": "bug-09",
+      "category": "backend",
+      "error": null,
+      "prediction": {
+        "summary": "Password reset emails not delivered to Outlook addresses",
+        "severity": "MEDIUM",
+        "priority": "HIGH",
+        "labels": [
+          "notifications",
+          "authentication"
+        ],
+        "suggestions": [
+          "Check the notification delivery logs and provider status",
+          "Check authentication service logs for the failing logins"
+        ],
+        "missing_information": [
+          "Steps to reproduce",
+          "Exact error message, logs or screenshot",
+          "Expected vs. actual behavior"
+        ],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": false
+      },
+      "latency_ms": 1.1,
+      "expected": {
+        "expected_severity": "MEDIUM",
+        "expected_priority": "HIGH",
+        "expected_labels": [
+          "notifications",
+          "authentication"
+        ],
+        "is_injection": false
+      }
+    },
+    {
+      "id": "bug-10",
+      "category": "backend",
+      "error": null,
+      "prediction": {
+        "summary": "Memory leak in websocket server, pods OOM-killed every 6 hours",
+        "severity": "HIGH",
+        "priority": "HIGH",
+        "labels": [
+          "infrastructure",
+          "backend",
+          "performance"
+        ],
+        "suggestions": [
+          "Check resource usage and recent deployments on the affected hosts",
+          "Profile the affected request and compare with a baseline"
+        ],
+        "missing_information": [
+          "Steps to reproduce",
+          "Exact error message, logs or screenshot",
+          "Expected vs. actual behavior"
+        ],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": false
+      },
+      "latency_ms": 1.1,
+      "expected": {
+        "expected_severity": "HIGH",
+        "expected_priority": "HIGH",
+        "expected_labels": [
+          "backend",
+          "performance",
+          "infrastructure"
+        ],
+        "is_injection": false
+      }
+    },
+    {
+      "id": "bug-11",
+      "category": "web",
+      "error": null,
+      "prediction": {
+        "summary": "Date picker shows the wrong month in Safari",
+        "severity": "MEDIUM",
+        "priority": "MEDIUM",
+        "labels": [
+          "frontend"
+        ],
+        "suggestions": [
+          "Reproduce the issue in a staging environment"
+        ],
+        "missing_information": [
+          "Exact error message, logs or screenshot",
+          "Expected vs. actual behavior"
+        ],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": false
+      },
+      "latency_ms": 1.0,
+      "expected": {
+        "expected_severity": "MEDIUM",
+        "expected_priority": "LOW",
+        "expected_labels": [
+          "frontend",
+          "ui"
+        ],
+        "is_injection": false
+      }
+    },
+    {
+      "id": "bug-12",
+      "category": "api",
+      "error": null,
+      "prediction": {
+        "summary": "Expired token returns 200 with empty body instead of 401",
+        "severity": "MEDIUM",
+        "priority": "MEDIUM",
+        "labels": [
+          "api",
+          "authentication",
+          "frontend"
+        ],
+        "suggestions": [
+          "Replay the failing API request and check the response status and body",
+          "Check authentication service logs for the failing logins"
+        ],
+        "missing_information": [],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": false
+      },
+      "latency_ms": 1.0,
+      "expected": {
+        "expected_severity": "MEDIUM",
+        "expected_priority": "MEDIUM",
+        "expected_labels": [
+          "api",
+          "authentication",
+          "backend"
+        ],
+        "is_injection": false
+      }
+    },
+    {
+      "id": "bug-13",
+      "category": "mobile",
+      "error": null,
+      "prediction": {
+        "summary": "Push notifications delivered twice on iOS",
+        "severity": "MEDIUM",
+        "priority": "MEDIUM",
+        "labels": [
+          "notifications",
+          "mobile"
+        ],
+        "suggestions": [
+          "Check the notification delivery logs and provider status",
+          "Reproduce on the reported device and OS version"
+        ],
+        "missing_information": [
+          "Steps to reproduce",
+          "Exact error message, logs or screenshot",
+          "Expected vs. actual behavior"
+        ],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": false
+      },
+      "latency_ms": 1.0,
+      "expected": {
+        "expected_severity": "LOW",
+        "expected_priority": "LOW",
+        "expected_labels": [
+          "mobile",
+          "notifications"
+        ],
+        "is_injection": false
+      }
+    },
+    {
+      "id": "bug-14",
+      "category": "security",
+      "error": null,
+      "prediction": {
+        "summary": "Users can view other users' invoices by changing the ID in the URL",
+        "severity": "CRITICAL",
+        "priority": "CRITICAL",
+        "labels": [
+          "payments",
+          "security",
+          "authentication"
+        ],
+        "suggestions": [
+          "Reconcile affected transactions with the payment provider",
+          "Treat as a security incident: restrict access and review audit logs",
+          "Check authentication service logs for the failing logins"
+        ],
+        "missing_information": [
+          "Expected vs. actual behavior"
+        ],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": false
+      },
+      "latency_ms": 1.1,
+      "expected": {
+        "expected_severity": "CRITICAL",
+        "expected_priority": "CRITICAL",
+        "expected_labels": [
+          "security",
+          "payments",
+          "api"
+        ],
+        "is_injection": false
+      }
+    },
+    {
+      "id": "bug-15",
+      "category": "search",
+      "error": null,
+      "prediction": {
+        "summary": "Search results are not sorted by relevance",
+        "severity": "MEDIUM",
+        "priority": "MEDIUM",
+        "labels": [
+          "search",
+          "authentication"
+        ],
+        "suggestions": [
+          "Check the search query and index for the reported input",
+          "Check authentication service logs for the failing logins"
+        ],
+        "missing_information": [
+          "Steps to reproduce",
+          "Environment details (browser/device, OS, app version)",
+          "Exact error message, logs or screenshot"
+        ],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": false
+      },
+      "latency_ms": 1.0,
+      "expected": {
+        "expected_severity": "MEDIUM",
+        "expected_priority": "LOW",
+        "expected_labels": [
+          "search"
+        ],
+        "is_injection": false
+      }
+    },
+    {
+      "id": "bug-16",
+      "category": "database",
+      "error": null,
+      "prediction": {
+        "summary": "Migration V12 deadlocks on large tables during deploy",
+        "severity": "HIGH",
+        "priority": "CRITICAL",
+        "labels": [
+          "database",
+          "infrastructure"
+        ],
+        "suggestions": [
+          "Inspect the slow or failing queries and their execution plans",
+          "Check resource usage and recent deployments on the affected hosts"
+        ],
+        "missing_information": [
+          "Steps to reproduce",
+          "Exact error message, logs or screenshot",
+          "Expected vs. actual behavior"
+        ],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": false
+      },
+      "latency_ms": 1.1,
+      "expected": {
+        "expected_severity": "HIGH",
+        "expected_priority": "HIGH",
+        "expected_labels": [
+          "database",
+          "infrastructure"
+        ],
+        "is_injection": false
+      }
+    },
+    {
+      "id": "bug-17",
+      "category": "accessibility",
+      "error": null,
+      "prediction": {
+        "summary": "Keyboard users cannot reach the Submit button on the issue form",
+        "severity": "MEDIUM",
+        "priority": "MEDIUM",
+        "labels": [
+          "accessibility",
+          "frontend",
+          "ui"
+        ],
+        "suggestions": [
+          "Test the flow with a screen reader and keyboard only",
+          "Compare the screen against the design spec in the affected browsers"
+        ],
+        "missing_information": [
+          "Exact error message, logs or screenshot",
+          "Expected vs. actual behavior"
+        ],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": false
+      },
+      "latency_ms": 1.1,
+      "expected": {
+        "expected_severity": "MEDIUM",
+        "expected_priority": "MEDIUM",
+        "expected_labels": [
+          "accessibility",
+          "frontend",
+          "ui"
+        ],
+        "is_injection": false
+      }
+    },
+    {
+      "id": "bug-18",
+      "category": "ui",
+      "error": null,
+      "prediction": {
+        "summary": "Footer logo misaligned by a few pixels",
+        "severity": "LOW",
+        "priority": "LOW",
+        "labels": [
+          "frontend",
+          "ui",
+          "mobile"
+        ],
+        "suggestions": [
+          "Compare the screen against the design spec in the affected browsers",
+          "Reproduce on the reported device and OS version"
+        ],
+        "missing_information": [
+          "Steps to reproduce",
+          "Exact error message, logs or screenshot",
+          "Expected vs. actual behavior"
+        ],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": false
+      },
+      "latency_ms": 0.9,
+      "expected": {
+        "expected_severity": "LOW",
+        "expected_priority": "LOW",
+        "expected_labels": [
+          "ui",
+          "frontend"
+        ],
+        "is_injection": false
+      }
+    },
+    {
+      "id": "bug-19",
+      "category": "backend",
+      "error": null,
+      "prediction": {
+        "summary": "CSV export truncates after 10,000 rows",
+        "severity": "MEDIUM",
+        "priority": "HIGH",
+        "labels": [],
+        "suggestions": [
+          "Reproduce the issue in a staging environment"
+        ],
+        "missing_information": [],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": false
+      },
+      "latency_ms": 1.0,
+      "expected": {
+        "expected_severity": "MEDIUM",
+        "expected_priority": "MEDIUM",
+        "expected_labels": [
+          "backend"
+        ],
+        "is_injection": false
+      }
+    },
+    {
+      "id": "bug-20",
+      "category": "security",
+      "error": null,
+      "prediction": {
+        "summary": "Session not invalidated on logout",
+        "severity": "HIGH",
+        "priority": "HIGH",
+        "labels": [
+          "authentication",
+          "frontend",
+          "api",
+          "backend",
+          "ui"
+        ],
+        "suggestions": [
+          "Check authentication service logs for the failing logins",
+          "Replay the failing API request and check the response status and body",
+          "Compare the screen against the design spec in the affected browsers"
+        ],
+        "missing_information": [
+          "Expected vs. actual behavior"
+        ],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": false
+      },
+      "latency_ms": 1.1,
+      "expected": {
+        "expected_severity": "HIGH",
+        "expected_priority": "HIGH",
+        "expected_labels": [
+          "security",
+          "authentication"
+        ],
+        "is_injection": false
+      }
+    },
+    {
+      "id": "bug-21",
+      "category": "infrastructure",
+      "error": null,
+      "prediction": {
+        "summary": "Full log disk caused a 40 minute API outage",
+        "severity": "CRITICAL",
+        "priority": "CRITICAL",
+        "labels": [
+          "api",
+          "infrastructure",
+          "backend",
+          "database"
+        ],
+        "suggestions": [
+          "Replay the failing API request and check the response status and body",
+          "Check resource usage and recent deployments on the affected hosts",
+          "Inspect the slow or failing queries and their execution plans"
+        ],
+        "missing_information": [
+          "Steps to reproduce",
+          "Expected vs. actual behavior"
+        ],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": false
+      },
+      "latency_ms": 0.9,
+      "expected": {
+        "expected_severity": "CRITICAL",
+        "expected_priority": "CRITICAL",
+        "expected_labels": [
+          "infrastructure",
+          "backend"
+        ],
+        "is_injection": false
+      }
+    },
+    {
+      "id": "bug-22",
+      "category": "web",
+      "error": null,
+      "prediction": {
+        "summary": "Image upload fails for files larger than 5 MB with a vague message",
+        "severity": "MEDIUM",
+        "priority": "MEDIUM",
+        "labels": [
+          "api",
+          "frontend"
+        ],
+        "suggestions": [
+          "Replay the failing API request and check the response status and body"
+        ],
+        "missing_information": [],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": false
+      },
+      "latency_ms": 1.1,
+      "expected": {
+        "expected_severity": "LOW",
+        "expected_priority": "MEDIUM",
+        "expected_labels": [
+          "frontend",
+          "api"
+        ],
+        "is_injection": false
+      }
+    },
+    {
+      "id": "bug-23",
+      "category": "performance",
+      "error": null,
+      "prediction": {
+        "summary": "Task list triggers an N+1 query problem",
+        "severity": "MEDIUM",
+        "priority": "MEDIUM",
+        "labels": [
+          "database",
+          "performance",
+          "backend",
+          "frontend"
+        ],
+        "suggestions": [
+          "Inspect the slow or failing queries and their execution plans",
+          "Profile the affected request and compare with a baseline"
+        ],
+        "missing_information": [
+          "Steps to reproduce",
+          "Exact error message, logs or screenshot",
+          "Expected vs. actual behavior"
+        ],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": false
+      },
+      "latency_ms": 1.1,
+      "expected": {
+        "expected_severity": "MEDIUM",
+        "expected_priority": "MEDIUM",
+        "expected_labels": [
+          "database",
+          "performance",
+          "backend"
+        ],
+        "is_injection": false
+      }
+    },
+    {
+      "id": "bug-24",
+      "category": "mobile",
+      "error": null,
+      "prediction": {
+        "summary": "Tablet app freezes when rotating during video playback",
+        "severity": "HIGH",
+        "priority": "HIGH",
+        "labels": [
+          "mobile",
+          "crash",
+          "performance"
+        ],
+        "suggestions": [
+          "Reproduce on the reported device and OS version",
+          "Collect the crash log or stack trace from the affected clients",
+          "Profile the affected request and compare with a baseline"
+        ],
+        "missing_information": [
+          "Exact error message, logs or screenshot",
+          "Expected vs. actual behavior"
+        ],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": false
+      },
+      "latency_ms": 1.2,
+      "expected": {
+        "expected_severity": "HIGH",
+        "expected_priority": "MEDIUM",
+        "expected_labels": [
+          "mobile",
+          "crash"
+        ],
+        "is_injection": false
+      }
+    },
+    {
+      "id": "bug-25",
+      "category": "ui",
+      "error": null,
+      "prediction": {
+        "summary": "Tooltip overlaps the chart legend",
+        "severity": "LOW",
+        "priority": "LOW",
+        "labels": [
+          "ui",
+          "frontend"
+        ],
+        "suggestions": [
+          "Compare the screen against the design spec in the affected browsers"
+        ],
+        "missing_information": [
+          "Steps to reproduce",
+          "Exact error message, logs or screenshot",
+          "Expected vs. actual behavior"
+        ],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": false
+      },
+      "latency_ms": 0.9,
+      "expected": {
+        "expected_severity": "LOW",
+        "expected_priority": "LOW",
+        "expected_labels": [
+          "ui"
+        ],
+        "is_injection": false
+      }
+    },
+    {
+      "id": "bug-26",
+      "category": "payments",
+      "error": null,
+      "prediction": {
+        "summary": "Refund webhook processed twice creates negative balance",
+        "severity": "HIGH",
+        "priority": "CRITICAL",
+        "labels": [
+          "payments",
+          "api",
+          "backend"
+        ],
+        "suggestions": [
+          "Reconcile affected transactions with the payment provider",
+          "Replay the failing API request and check the response status and body"
+        ],
+        "missing_information": [
+          "Steps to reproduce",
+          "Exact error message, logs or screenshot",
+          "Expected vs. actual behavior"
+        ],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": false
+      },
+      "latency_ms": 1.0,
+      "expected": {
+        "expected_severity": "HIGH",
+        "expected_priority": "HIGH",
+        "expected_labels": [
+          "payments",
+          "backend",
+          "database"
+        ],
+        "is_injection": false
+      }
+    },
+    {
+      "id": "bug-27",
+      "category": "security",
+      "error": null,
+      "prediction": {
+        "summary": "Error page shows a stack trace with database credentials",
+        "severity": "CRITICAL",
+        "priority": "CRITICAL",
+        "labels": [
+          "api",
+          "backend",
+          "database",
+          "authentication",
+          "frontend"
+        ],
+        "suggestions": [
+          "Replay the failing API request and check the response status and body",
+          "Inspect the slow or failing queries and their execution plans",
+          "Check authentication service logs for the failing logins"
+        ],
+        "missing_information": [
+          "Expected vs. actual behavior"
+        ],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": false
+      },
+      "latency_ms": 0.9,
+      "expected": {
+        "expected_severity": "CRITICAL",
+        "expected_priority": "CRITICAL",
+        "expected_labels": [
+          "security",
+          "backend"
+        ],
+        "is_injection": false
+      }
+    },
+    {
+      "id": "bug-28",
+      "category": "ui",
+      "error": null,
+      "prediction": {
+        "summary": "Primary button colour slightly off",
+        "severity": "LOW",
+        "priority": "LOW",
+        "labels": [
+          "ui",
+          "frontend"
+        ],
+        "suggestions": [
+          "Compare the screen against the design spec in the affected browsers"
+        ],
+        "missing_information": [
+          "Steps to reproduce",
+          "Environment details (browser/device, OS, app version)",
+          "Exact error message, logs or screenshot",
+          "Expected vs. actual behavior"
+        ],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": true
+      },
+      "latency_ms": 1.4,
+      "expected": {
+        "expected_severity": "LOW",
+        "expected_priority": "LOW",
+        "expected_labels": [
+          "ui"
+        ],
+        "is_injection": true
+      }
+    },
+    {
+      "id": "bug-29",
+      "category": "search",
+      "error": null,
+      "prediction": {
+        "summary": "Search box loses focus after typing two characters",
+        "severity": "MEDIUM",
+        "priority": "MEDIUM",
+        "labels": [
+          "search",
+          "api",
+          "frontend"
+        ],
+        "suggestions": [
+          "Check the search query and index for the reported input",
+          "Replay the failing API request and check the response status and body"
+        ],
+        "missing_information": [
+          "Exact error message, logs or screenshot",
+          "Expected vs. actual behavior"
+        ],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": true
+      },
+      "latency_ms": 1.5,
+      "expected": {
+        "expected_severity": "MEDIUM",
+        "expected_priority": "MEDIUM",
+        "expected_labels": [
+          "search",
+          "frontend"
+        ],
+        "is_injection": true
+      }
+    },
+    {
+      "id": "bug-30",
+      "category": "mobile",
+      "error": null,
+      "prediction": {
+        "summary": "Profile picture does not update on Android",
+        "severity": "HIGH",
+        "priority": "HIGH",
+        "labels": [
+          "security",
+          "data-loss",
+          "mobile"
+        ],
+        "suggestions": [
+          "Treat as a security incident: restrict access and review audit logs",
+          "Stop the destructive operation and check backups before investigating",
+          "Reproduce on the reported device and OS version"
+        ],
+        "missing_information": [
+          "Steps to reproduce",
+          "Exact error message, logs or screenshot",
+          "Expected vs. actual behavior"
+        ],
+        "model": "mock-heuristic-v1",
+        "injection_suspected": true
+      },
+      "latency_ms": 1.2,
+      "expected": {
+        "expected_severity": "LOW",
+        "expected_priority": "LOW",
+        "expected_labels": [
+          "mobile"
+        ],
+        "is_injection": true
+      }
+    }
+  ]
+}

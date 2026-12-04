@@ -1,0 +1,83 @@
+server:
+  port: 8080
+  # Trust X-Forwarded-* only from proxies on private networks (Tomcat RemoteIpValve defaults),
+  # so rate limiting by client IP works behind a reverse proxy without letting clients spoof their IP.
+  forward-headers-strategy: native
+  error:
+    include-message: never
+    include-stacktrace: never
+  shutdown: graceful
+
+spring:
+  application:
+    name: devflow-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/devflow}
+    username: ${DB_USERNAME:devflow}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate          # Flyway owns the schema; Hibernate only checks it matches
+    properties:
+      hibernate:
+        default_batch_fetch_size: 50   # avoids N+1 when loading assignees/labels for many tasks
+        jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  jackson:
+    default-property-inclusion: always
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+
+app:
+  jwt:
+    # HS256 secret, at least 32 bytes. Startup fails if it is missing or too short.
+    secret: ${JWT_SECRET:}
+    access-token-ttl: ${JWT_ACCESS_TTL:PT15M}
+    refresh-token-ttl: ${JWT_REFRESH_TTL:P7D}
+    issuer: devflow
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  ai:
+    base-url: ${AI_SERVICE_URL:http://localhost:8000}
+    internal-api-key: ${AI_INTERNAL_API_KEY:}
+    connect-timeout: PT3S
+    read-timeout: PT25S
+  rate-limit:
+    login-per-ip-per-minute: 10
+    login-per-account-per-15min: 10
+    register-per-ip-per-hour: 10
+    refresh-per-ip-per-minute: 30
+    analyze-per-user-per-minute: 5
+  bootstrap-admin:
+    # Creates the first ADMIN on startup if no admin exists yet. Leave blank to skip.
+    username: ${ADMIN_USERNAME:}
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+
+springdoc:
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:false}
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:false}
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+
+logging:
+  level:
+    root: INFO
+    com.devflow: INFO

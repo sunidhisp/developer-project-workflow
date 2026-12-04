@@ -1,0 +1,8 @@
+{
+  "description": "Fixed label vocabulary for the evaluation set. It is sent to the analyzer as existing_labels, and every expected_labels entry in dataset.jsonl comes from this list.",
+  "labels": [
+    "frontend", "backend", "database", "mobile", "security", "performance",
+    "ui", "authentication", "api", "crash", "data-loss", "payments",
+    "notifications", "accessibility", "search", "infrastructure"
+  ]
+}

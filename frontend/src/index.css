@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ theme tokens
+   RGB channels so Tailwind opacity modifiers work. Light = "Calm Workspace";
+   dark keeps the same hues, lighter and desaturated, every text pair >= 4.5:1. */
+:root {
+  color-scheme: light;
+  --c-paper: 247 246 242;   --c-sheet: 255 255 255;
+  --c-ink: 31 36 33;        --c-ink-soft: 85 94 88;      --c-ink-faint: 107 115 109;
+  --c-rule: 230 227 219;
+  --c-cobalt: 31 111 84;    --c-cobalt-dark: 22 83 63;   --c-cobalt-tint: 227 240 234;  --c-on-cobalt: 255 255 255;
+  --c-marker: 124 92 230;   --c-marker-tint: 237 231 251; --c-marker-ink: 76 47 156;
+  --c-review: 124 92 230;   --c-review-tint: 237 231 251; --c-review-ink: 76 47 156;
+  --c-bug: 180 35 24;       --c-bug-tint: 253 236 234;   --c-bug-ink: 163 38 27;
+  --c-ok: 22 128 61;        --c-ok-tint: 228 243 233;    --c-ok-ink: 21 87 46;
+  --c-warn: 202 106 8;      --c-warn-tint: 254 243 214;  --c-warn-ink: 122 62 10;
+  --c-info: 46 113 176;     --c-info-tint: 225 238 249;  --c-info-ink: 22 77 125;
+  --c-neutral: 140 146 141; --c-neutral-tint: 242 241 236; --c-neutral-ink: 63 70 66;
+  --card-pad: 14px; --card-gap: 10px; --col-gap: 10px;
+}
+.dark {
+  color-scheme: dark;
+  --c-paper: 17 20 18;      --c-sheet: 27 31 29;
+  --c-ink: 233 236 234;     --c-ink-soft: 172 180 175;   --c-ink-faint: 140 148 143;
+  --c-rule: 48 54 51;
+  --c-cobalt: 92 196 155;   --c-cobalt-dark: 128 214 180; --c-cobalt-tint: 26 52 42;   --c-on-cobalt: 10 31 23;
+  --c-marker: 167 139 250;  --c-marker-tint: 43 36 70;   --c-marker-ink: 206 192 255;
+  --c-review: 167 139 250;  --c-review-tint: 43 36 70;   --c-review-ink: 206 192 255;
+  --c-bug: 248 113 113;     --c-bug-tint: 64 30 28;      --c-bug-ink: 254 170 165;
+  --c-ok: 74 222 128;       --c-ok-tint: 22 48 33;       --c-ok-ink: 134 239 172;
+  --c-warn: 251 191 36;     --c-warn-tint: 58 44 14;     --c-warn-ink: 253 214 120;
+  --c-info: 96 165 250;     --c-info-tint: 23 42 66;     --c-info-ink: 147 197 253;
+  --c-neutral: 120 128 123; --c-neutral-tint: 38 43 40;  --c-neutral-ink: 205 211 207;
+}
+/* Compact density: tighter cards and columns for people who want more on screen. */
+html[data-density='compact'] { --card-pad: 8px; --card-gap: 6px; --col-gap: 6px; }
+html[data-density='compact'] body { font-size: 14px; }
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper font-sans text-[15px] leading-relaxed text-ink antialiased; }
+  h1, h2, h3 { @apply font-display tracking-tight text-ink; }
+  :focus-visible { @apply outline-none ring-2 ring-cobalt ring-offset-2 ring-offset-paper; }
+  kbd { @apply inline-flex min-w-[1.5rem] items-center justify-center rounded-md border border-rule bg-paper px-1.5 font-mono text-[11px] font-medium text-ink-soft; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold
+      transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary { @apply btn bg-cobalt text-on-cobalt hover:bg-cobalt-dark; }
+  .btn-secondary { @apply btn border border-rule bg-sheet text-ink hover:border-ink-faint; }
+  .btn-ghost { @apply btn font-medium text-ink-soft hover:bg-ink/5 hover:text-ink; }
+  .btn-danger { @apply btn border border-bug/30 bg-sheet text-bug hover:bg-bug-tint; }
+  .btn-sm { @apply min-h-[32px] px-3 py-1 text-xs; }
+
+  .input {
+    @apply block w-full rounded-xl border border-rule bg-sheet px-3 py-2 text-sm text-ink
+      placeholder:text-ink-faint focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/20
+      disabled:cursor-not-allowed disabled:bg-paper disabled:text-ink-soft;
+  }
+  .input-error { @apply border-bug focus:border-bug focus:ring-bug/20; }
+  .field-label { @apply mb-1 block text-sm font-semibold text-ink; }
+  .field-hint { @apply mt-1 text-xs text-ink-soft; }
+  .field-error { @apply mt-1 text-xs font-medium text-bug; }
+
+  .panel { @apply rounded-2xl border border-rule bg-sheet shadow-card; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset; }
+
+  /* Pill tab bar (project sections, segmented filters). */
+  .segmented { @apply inline-flex rounded-full bg-ink/5 p-1; }
+  .segmented-item { @apply whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium text-ink-soft transition-colors hover:text-ink; }
+  .segmented-item[aria-current='page'], .segmented-item[aria-pressed='true'] { @apply bg-sheet font-semibold text-ink shadow-card; }
+
+  .card-pad { padding: var(--card-pad); }
+
+  /* AI suggestions: violet, dashed — visibly "proposed", never mistaken for approved values. */
+  .suggestion {
+    @apply rounded-xl border border-dashed border-marker bg-marker-tint/60;
+  }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.toast-in { animation: toast-in 160ms ease-out; }
+
+@keyframes shimmer { 0% { opacity: .55 } 50% { opacity: 1 } 100% { opacity: .55 } }
+.skeleton { animation: shimmer 1.4s ease-in-out infinite; }
+
+/* The AI scan line runs only while an analysis is in flight. */
+@keyframes scan { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.scan-line { animation: scan 1.2s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-in, .skeleton, .scan-line { animation: none; }
+}
